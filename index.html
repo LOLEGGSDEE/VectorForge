@@ -62,8 +62,8 @@ body.custom-mode .hero-mark svg{color:#5eead4}
 .mainboard-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 6px}
 .mainboard-metrics span{display:block;padding:4px 6px;border:1px solid rgba(133,157,226,.22);border-radius:6px;background:rgba(76,116,255,.09);color:#dbe5fa;font-size:10.5px;font-weight:650;line-height:1.35}
 .mainboard-metrics b{color:#fff;font-weight:900}
-.clearance-card li.paddle-spec>strong{color:#f1f4ff;font-size:14px;font-weight:950;line-height:1.25}
-.clearance-card li.paddle-spec .feature-description{color:#e0e4f1;font-size:12px;font-weight:650;line-height:1.4}
+.clearance-card li.rear-button-spec>strong{color:#f1f4ff;font-size:14px;font-weight:950;line-height:1.25}
+.clearance-card li.rear-button-spec .feature-description{color:#e0e4f1;font-size:12px;font-weight:650;line-height:1.4}
 .clearance-card li.switch-spec>strong{color:#f1f4ff;font-size:14px;font-weight:950;line-height:1.25;letter-spacing:.01em}
 .clearance-card li.tmr-spec>strong{color:#8ce8dc;font-size:14px;font-weight:950;line-height:1.25;letter-spacing:.01em}
 .clearance-card li.tmr-spec .feature-description{color:#d5f0ed;font-size:12px;font-weight:650;line-height:1.4}
@@ -141,7 +141,7 @@ button{font:inherit;cursor:pointer}
 .sum li.sale-summary-spec>span:first-child{display:block;flex:1}
 .sum li.sale-summary-spec strong{font-size:12px;font-weight:900;color:#f1f4ff}
 .sum li.sale-summary-spec small{display:block;margin-top:2px;color:#aeb8ce;font-size:10px;line-height:1.35}
-.sum li.sale-summary-paddle strong{color:#f1f4ff;font-size:13px}
+.sum li.sale-summary-rear strong{color:#f1f4ff;font-size:13px}
 .sum li.sale-summary-tmr strong{color:#a9f5e9;font-size:13px}
 .sum li button{background:none;border:0;color:#8b95aa;padding:0 4px}
 .empty{color:#8b95aa;font-size:14px;padding:6px 0}
@@ -413,7 +413,7 @@ const SALE_VARIANTS = [
     "Default-Size Switches on Face Buttons, D-Pad, Bumpers, Triggers, Share&Option, Touchpad and Rear Buttons",
     "Tactile Switch for the PS Button",
     "HML FPC",
-    "2 Blade Paddle Rear Buttons"
+    "2 Rear Buttons with Anti-Slip Dotted Button Caps"
   ]}
 ];
 const inventoryStock = sku => ({
@@ -489,8 +489,8 @@ function renderSaleSpec(item){
   if(item==="HML FPC"){
     return `<li class="featured-spec"><strong>HML FPC</strong><span class="feature-description">Direct-plug FPC locks securely into its connector, helping prevent loose contacts and dropouts.</span></li>`;
   }
-  if(item==="2 Blade Paddle Rear Buttons"){
-    return `<li class="featured-spec paddle-spec"><strong>${item}</strong><span class="feature-description">Use the firmware to map the paddles to any controller button.</span></li>`;
+  if(item==="2 Rear Buttons with Anti-Slip Dotted Button Caps"){
+    return `<li class="featured-spec rear-button-spec"><strong>2 Rear Buttons</strong><span class="feature-description">Fitted with Anti-Slip Dotted Button caps. Firmware maps each rear button to any controller button.</span></li>`;
   }
   return `<li>${item}</li>`;
 }
@@ -632,7 +632,7 @@ function renderSummary(){
       ...variant.specs.map(spec=>{
         if(spec==="HyperStrike Mainboard") return `<li class="sale-summary-spec"><span><strong>${spec}</strong><small>8K Polling Rate · Stick latency 0.090 ms · Stick jitter 0.036 ms · Button latency 0.154 ms · Button jitter 0.038 ms</small></span><span>Included</span></li>`;
         if(spec==="TMR Stick") return `<li class="sale-summary-spec sale-summary-tmr"><span><strong>${spec}</strong><small>Contactless TMR magnetic sensing tracks movement without rubbing sensor contacts for smooth, precise input. Designed to help minimize stick drift and sensor wear for long-lasting performance.</small></span><span>Included</span></li>`;
-        if(spec==="2 Blade Paddle Rear Buttons") return `<li class="sale-summary-spec sale-summary-paddle"><span><strong>${spec}</strong><small>Firmware maps the paddles to any controller button.</small></span><span>Included</span></li>`;
+        if(spec==="2 Rear Buttons with Anti-Slip Dotted Button Caps") return `<li class="sale-summary-spec sale-summary-rear"><span><strong>2 Rear Buttons</strong><small>Anti-Slip Dotted Button caps. Firmware maps each rear button to any controller button.</small></span><span>Included</span></li>`;
         return `<li><span>${spec}</span><span>Included</span></li>`;
       })
     ];
