@@ -49,6 +49,7 @@ const SALE_PRODUCTS = Object.freeze({
     specs: [
       "HyperStrike Mainboard",
       "TMR Stick",
+      "Lead Joy Magic Cap 2.0 Stick Caps (1 Box)",
       "Default-Size Switches on Face Buttons, D-Pad, Bumpers, Triggers, Share&Option, Touchpad and Rear Buttons",
       "Tactile Switch for the PS Button",
       "HML FPC",
