@@ -186,7 +186,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 30px}
       <div>
         <div class="badge"><span class="badge-dot" aria-hidden="true"></span><span id="hero-badge-text">VectorForge · HyperStrike HS1 Clearance Sale</span></div>
         <h1 id="hero-title">Sales</h1>
-        <p id="hero-description">HyperStrike HS1 controllers—one Wattson and one Wraith—are CA$360 each. Choose a clearance build or continue to Custom Controller below. Shipping is billed separately.</p>
+        <p id="hero-description">HyperStrike HS1 clearance builds: Wattson CA$390 and Wraith CA$360. Choose a clearance build or continue to Custom Controller below. Shipping is billed separately.</p>
       </div>
       <a class="hero-mark" href="./discord.html" aria-label="Visit the VectorForge Discord page">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -396,9 +396,8 @@ let wattsonStock = null;
 let wraithStock = null;
 let hs2PrebuildStock = null;
 let suiStock = null;
-const CLEARANCE_PRICE = 360;
 const SALE_VARIANTS = [
-  { id:"wattson", sku:"hs1_wattson", shell:"BO5 Wattson Theme Shell", theme:"wattson", image:"./wattson.png", imageAlt:"White Wattson-themed DualShock 4 controller with gold accent and character artwork", specs:[
+  { id:"wattson", sku:"hs1_wattson", price:390, shell:"BO5 Wattson Theme Shell", theme:"wattson", image:"./wattson.png", imageAlt:"White Wattson-themed DualShock 4 controller with gold accent and character artwork", specs:[
     "HyperStrike Mainboard",
     "TMR Stick",
     "Full-Size Microswitches on Face Buttons, D-Pad, Bumpers and Triggers",
@@ -407,10 +406,10 @@ const SALE_VARIANTS = [
     "HML FPC",
     "No Rear Buttons Included"
   ]},
-  { id:"wraith", sku:"hs1_wraith", shell:"BO5 Wraith Theme Shell", theme:"wraith", image:"./wraith.jpg", imageAlt:"White Wraith-themed DualShock 4 controller with black and violet accents", specs:[
+  { id:"wraith", sku:"hs1_wraith", price:360, shell:"BO5 Wraith Theme Shell", theme:"wraith", image:"./wraith.jpg", imageAlt:"White Wraith-themed DualShock 4 controller with black and violet accents", specs:[
     "HyperStrike Mainboard",
     "TMR Stick",
-    "Default-Size Switches on Face Buttons, D-Pad, Bumpers, Triggers, Share&Option, Touchpad and Rear Buttons",
+    "Default-Size Switches on Face Buttons, D-Pad, Bumpers, Triggers, Share&Option and Touchpad Click",
     "Tactile Switch for the PS Button",
     "HML FPC",
     "2 Rear Buttons with Anti-Slip Dotted Button Caps"
@@ -511,13 +510,13 @@ function renderSales(){
       </div>
       <h3>${v.shell}</h3>
       <ul>${specs}</ul>
-      <div class="clearance-footer"><span><span class="clearance-price">${fmt(CLEARANCE_PRICE)}</span><br><span class="note">Each · CAD</span></span><span class="clearance-stock" role="status">${stockLabel}</span></div>
+      <div class="clearance-footer"><span><span class="clearance-price">${fmt(v.price)}</span><br><span class="note">Each · CAD</span></span><span class="clearance-stock" role="status">${stockLabel}</span></div>
       <button type="button" class="btn pri clearance-select" data-sale-variant="${v.id}" aria-pressed="${selected}" ${!available?"disabled aria-disabled=\"true\"":""}>${buttonLabel}</button>
     </article>`;
   }).join("");
   $("#tabs").style.display = "none";
   $("#stage").innerHTML = `<h2>Sales</h2>
-    <p class="sub"><strong>Clearance sale:</strong> Wattson and Wraith HyperStrike HS1 builds. CA$360 each. Select one build to add it to your order summary.</p>
+    <p class="sub"><strong>Clearance sale:</strong> Wattson HyperStrike HS1: CA$390; Wraith HyperStrike HS1: CA$360. Select one build to add it to your order summary.</p>
     <div class="clearance-grid">${cards}</div>
     <p class="note">Shipping is billed separately after the build is finished. Confirm the listed configuration before ordering.</p>`;
 }
@@ -526,7 +525,7 @@ function updateHero(){
   const copy = mode==="sales" ? {
     badge:"VectorForge · HyperStrike HS1 Clearance Sale",
     title:"Sales",
-    description:"HyperStrike HS1 controllers—one Wattson and one Wraith—are CA$360 each. Choose a clearance build or continue to Custom Controller below. Shipping is billed separately.",
+    description:"HyperStrike HS1 clearance builds: Wattson CA$390 and Wraith CA$360. Choose a clearance build or continue to Custom Controller below. Shipping is billed separately.",
     pageTitle:"Sales | VectorForge"
   } : {
     badge:"VectorForge · Custom Controller Builds",
@@ -628,7 +627,7 @@ function renderSummary(){
       return {L:[],total:0};
     }
     const items = [
-      `<li><span>${variant.shell}</span><span>${fmt(CLEARANCE_PRICE)}</span></li>`,
+      `<li><span>${variant.shell}</span><span>${fmt(variant.price)}</span></li>`,
       ...variant.specs.map(spec=>{
         if(spec==="HyperStrike Mainboard") return `<li class="sale-summary-spec"><span><strong>${spec}</strong><small>8K Polling Rate · Stick latency 0.090 ms · Stick jitter 0.036 ms · Button latency 0.154 ms · Button jitter 0.038 ms</small></span><span>Included</span></li>`;
         if(spec==="TMR Stick") return `<li class="sale-summary-spec sale-summary-tmr"><span><strong>${spec}</strong><small>Contactless TMR magnetic sensing tracks movement without rubbing sensor contacts for smooth, precise input. Designed to help minimize stick drift and sensor wear for long-lasting performance.</small></span><span>Included</span></li>`;
@@ -638,8 +637,8 @@ function renderSummary(){
     ];
     $("#count").textContent = "(Clearance HS1 build)";
     $("#list").innerHTML = items.join("");
-    renderPromoAdjustedTotal(CLEARANCE_PRICE);
-    return {L:[{g:"clearance_sale",o:variant.id,label:`Hyper Strike HS1 — ${variant.shell}`,p:CLEARANCE_PRICE}],total:CLEARANCE_PRICE};
+    renderPromoAdjustedTotal(variant.price);
+    return {L:[{g:"clearance_sale",o:variant.id,label:`Hyper Strike HS1 — ${variant.shell}`,p:variant.price}],total:variant.price};
   }
   const L = lines(), total = L.reduce((a,b)=>a+b.p,0);
   $("#count").textContent = L.length ? `(${L.length} items)` : "";
