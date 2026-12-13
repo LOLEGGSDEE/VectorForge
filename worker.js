@@ -21,7 +21,6 @@ const CURRENCY = "CAD";
 // uses a virtual SKU backed by that same counter plus a permanent sold marker.
 // Keep hs2_prebuild as the shared Custom HS2 stock key and for historical orders.
 const INITIAL_STOCK = Object.freeze({ hs1: 2, hs2_prebuild: 10, sui: 10 });
-const SALE_PRICE = 360;
 const PROMO_CODES = Object.freeze({
   OYANA: Object.freeze({ percentOff: 10, maxUses: 2 }),
   ISCENTRAL: Object.freeze({ percentOff: 5, maxUses: 5 })
@@ -32,6 +31,7 @@ const PROMO_CAPTURE_RESERVATION_TTL_MS = 60 * 60 * 1000;
 const SALE_PRODUCTS = Object.freeze({
   wattson: Object.freeze({
     sku: "hs1_wattson",
+    price: 390,
     name: "HyperStrike HS1 Clearance - BO5 Wattson Theme Shell",
     specs: [
       "HyperStrike Mainboard",
@@ -45,11 +45,12 @@ const SALE_PRODUCTS = Object.freeze({
   }),
   wraith: Object.freeze({
     sku: "hs1_wraith",
+    price: 360,
     name: "HyperStrike HS1 Clearance - BO5 Wraith Theme Shell",
     specs: [
       "HyperStrike Mainboard",
       "TMR Stick",
-      "Default-Size Switches on Face Buttons, D-Pad, Bumpers, Triggers, Share&Option, Touchpad and Rear Buttons",
+      "Default-Size Switches on Face Buttons, D-Pad, Bumpers, Triggers, Share&Option and Touchpad Click",
       "Tactile Switch for the PS Button",
       "HML FPC",
       "2 Rear Buttons with Anti-Slip Dotted Button Caps"
@@ -195,12 +196,12 @@ function computeClearanceSale(variantID) {
   const product = SALE_PRODUCTS[variantID];
   if (!product) return { error: "Missing or invalid HS1 clearance configuration." };
   const items = [
-    makePayPalItem(product.name, SALE_PRICE),
+    makePayPalItem(product.name, product.price),
     ...product.specs.map(spec => makePayPalItem(`Included: ${spec}`, 0))
   ];
   return {
     items,
-    total: SALE_PRICE.toFixed(2),
+    total: product.price.toFixed(2),
     sku: product.sku,
     description: product.name
   };
