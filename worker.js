@@ -1,5 +1,5 @@
 // Cloudflare Worker: VectorForge checkout API
-// Server-side clearance pricing and stock handling for index-optimized-fixed-original-aligned.html.
+// Server-side pricing and stock handling for the VectorForge site (ready-built PS4 FPS / PS4 Claw and custom builds).
 //
 // Set these secrets/variables in Cloudflare Workers > Settings > Variables and Secrets:
 //   PAYPAL_CLIENT_ID  (secret or plain variable; this is the PayPal app client ID)
@@ -32,7 +32,7 @@ const SALE_PRODUCTS = Object.freeze({
   wattson: Object.freeze({
     sku: "hs1_wattson",
     price: 390,
-    name: "HyperStrike HS1 Clearance - BO5 Wattson Theme Shell",
+    name: "PS4 FPS - BO5 Wattson Theme Shell",
     specs: [
       "HyperStrike Mainboard",
       "TMR Stick",
@@ -46,7 +46,7 @@ const SALE_PRODUCTS = Object.freeze({
   wraith: Object.freeze({
     sku: "hs1_wraith",
     price: 360,
-    name: "HyperStrike HS1 Clearance - BO5 Wraith Theme Shell",
+    name: "PS4 Claw - BO5 Wraith Theme Shell",
     specs: [
       "HyperStrike Mainboard",
       "TMR Stick",
@@ -194,7 +194,7 @@ function makePayPalItem(name, price) {
 
 function computeClearanceSale(variantID) {
   const product = SALE_PRODUCTS[variantID];
-  if (!product) return { error: "Missing or invalid HS1 clearance configuration." };
+  if (!product) return { error: "Missing or invalid ready-built controller." };
   const items = [
     makePayPalItem(product.name, product.price),
     ...product.specs.map(spec => makePayPalItem(`Included: ${spec}`, 0))
