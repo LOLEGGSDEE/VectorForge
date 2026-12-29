@@ -259,8 +259,9 @@ footer.site-footer{border-top:1px solid var(--line);background:#060607;margin-to
 .fs-art{display:flex;justify-content:center}
 .fs-svg{width:100%;max-width:400px;filter:drop-shadow(0 0 22px rgba(91,130,255,.45));animation:hover 5s ease-in-out infinite}
 .fs-plunger{animation:press 1.6s ease-in-out infinite}
-@keyframes press{0%,60%,100%{transform:translateY(0)}70%,80%{transform:translateY(7px)}}
+@keyframes press{0%,60%,100%{transform:translateY(0)}70%,80%{transform:translateY(8px)}}
 .fs-label{fill:#8aa6ff;font:800 13px var(--font);letter-spacing:.2em}
+.fs-mark{fill:rgba(198,211,255,.9);font:800 40px var(--head);letter-spacing:.06em}
 @media(max-width:860px){.fs{grid-template-columns:1fr;padding:26px}.fs-art{order:-1}.fs-points{grid-template-columns:1fr}}
 .placeholder{border:1.5px dashed #4b4b55;border-radius:6px;padding:22px;color:var(--muted);background:rgba(255,255,255,.02)}
 .placeholder b{color:var(--warn)}
@@ -648,19 +649,47 @@ legend .req.on{background:rgba(76,116,255,.18);color:#a9bcff}
           <p class="fs-where">On the <b>PS4 FPS</b>: face buttons, D-Pad, bumpers and triggers. In <a href="#custom">Customize</a>, pick Full-Size Microswitch for any of those buttons.</p>
         </div>
         <div class="fs-art" aria-hidden="true">
-          <svg viewBox="0 0 360 300" class="fs-svg">
+          <svg viewBox="0 0 380 300" class="fs-svg">
             <defs>
-              <linearGradient id="fsBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f45"/><stop offset="1" stop-color="#14161f"/></linearGradient>
-              <linearGradient id="fsTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4266"/><stop offset="1" stop-color="#1d2133"/></linearGradient>
+              <linearGradient id="fsFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3557"/><stop offset="1" stop-color="#171b2c"/></linearGradient>
+              <linearGradient id="fsTop" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d4877"/><stop offset="1" stop-color="#2a3255"/></linearGradient>
+              <linearGradient id="fsSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2440"/><stop offset="1" stop-color="#10131f"/></linearGradient>
+              <linearGradient id="fsPin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa4c4"/><stop offset=".5" stop-color="#eef1ff"/><stop offset="1" stop-color="#8c96b8"/></linearGradient>
             </defs>
-            <g class="fs-switch">
-              <path d="M70 120 L180 70 L290 120 L290 190 L180 240 L70 190 Z" fill="url(#fsBody)" stroke="#5b82ff" stroke-width="2"/>
-              <path d="M70 120 L180 70 L290 120 L180 170 Z" fill="url(#fsTop)" stroke="#5b82ff" stroke-width="2"/>
-              <path d="M180 170 L180 240" stroke="#5b82ff" stroke-width="2"/>
-              <g class="fs-plunger"><path d="M160 108 L180 99 L200 108 L180 117 Z" fill="#4c74ff"/><path d="M160 108 L160 96 L180 87 L200 96 L200 108 L180 117 Z" fill="none" stroke="#8aa6ff" stroke-width="2"/><path d="M160 96 L180 105 L200 96" fill="none" stroke="#8aa6ff" stroke-width="2"/></g>
-              <path d="M110 205 L110 250 M150 222 L150 267 M230 222 L230 267" stroke="#c6d3ff" stroke-width="5" stroke-linecap="round"/>
+            <!-- pins (behind body) -->
+            <g>
+              <path d="M96 228 h12 v34 l-6 8 l-6 -8 z" fill="url(#fsPin)"/>
+              <path d="M196 228 h12 v40 l-6 8 l-6 -8 z" fill="url(#fsPin)"/>
+              <path d="M282 228 h12 v34 l-6 8 l-6 -8 z" fill="url(#fsPin)"/>
             </g>
-            <text x="180" y="292" text-anchor="middle" class="fs-label">3-PIN · FULL-SIZE</text>
+            <!-- right side -->
+            <path d="M310 100 L340 74 L340 200 L310 230 Z" fill="url(#fsSide)" stroke="#5b82ff" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M322 110 L330 103 L330 170 L322 177 Z" fill="none" stroke="#5b82ff" stroke-width="1.5" opacity=".8"/>
+            <!-- top -->
+            <path d="M50 100 L310 100 L340 74 L80 74 Z" fill="url(#fsTop)" stroke="#5b82ff" stroke-width="2" stroke-linejoin="round"/>
+            <!-- plunger, near the left end like a real switch -->
+            <g class="fs-plunger">
+              <path d="M122 92 L160 92 L170 84 L132 84 Z" fill="#6f8fff"/>
+              <path d="M122 92 L122 80 L160 80 L160 92 Z" fill="#4c74ff"/>
+              <path d="M160 80 L170 72 L170 84 L160 92 Z" fill="#3a5cd6"/>
+              <path d="M122 80 L132 72 L170 72 L160 80 Z" fill="#9db4ff"/>
+            </g>
+            <!-- front -->
+            <rect x="50" y="100" width="260" height="130" rx="3" fill="url(#fsFront)" stroke="#5b82ff" stroke-width="2"/>
+            <!-- lower stepped band -->
+            <path d="M50 184 H118 L130 196 H230 L242 184 H310" fill="none" stroke="#5b82ff" stroke-width="1.6" opacity=".85"/>
+            <!-- holes -->
+            <circle cx="96" cy="206" r="7" fill="#07080d" stroke="#8aa6ff" stroke-width="1.5"/>
+            <circle cx="252" cy="206" r="6" fill="#07080d" stroke="#8aa6ff" stroke-width="1.5"/>
+            <!-- terminal marks -->
+            <g fill="none" stroke="#8aa6ff" stroke-width="1.4">
+              <circle cx="68" cy="204" r="9"/><circle cx="196" cy="214" r="11"/><circle cx="288" cy="212" r="11"/>
+            </g>
+            <g fill="#c6d3ff" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle">
+              <text x="68" y="208" font-size="10">C</text><text x="196" y="218" font-size="9">NO</text><text x="288" y="216" font-size="9">NC</text>
+            </g>
+            <text x="180" y="150" text-anchor="middle" class="fs-mark">3-PIN</text>
+            <text x="190" y="294" text-anchor="middle" class="fs-label">FULL-SIZE MICROSWITCH</text>
           </svg>
         </div>
       </div>
