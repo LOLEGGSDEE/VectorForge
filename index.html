@@ -294,6 +294,9 @@ footer.site-footer{border-top:1px solid var(--line);background:#060607;margin-to
 .total span{font-size:12.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .total b{font-size:30px}
 .ship-note{font-size:12px;color:var(--muted);margin:0 0 8px;line-height:1.4}
+.warn-box{display:flex;gap:10px;align-items:flex-start;margin:4px 0 10px;padding:12px 14px;border:1.5px solid rgba(251,191,36,.55);border-radius:6px;background:rgba(251,191,36,.1);color:#fde68a;font-size:13.5px;line-height:1.45}
+.warn-box svg{width:22px;height:22px;flex-shrink:0;color:#fbbf24;margin-top:1px}
+.warn-box b{color:#fff}
 #toast{font-size:13px;color:#6ee7b7;min-height:20px;margin-top:6px}
 .pay-badges{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .pay-badges-title{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:0 0 8px}
@@ -558,7 +561,7 @@ legend .req.on{background:rgba(76,116,255,.18);color:#a9bcff}
   <div class="promo-strip">
     <div><b>Mod it your way</b><span>Highly customizable PS4, PS5 and Xbox controller mods. PS5 and Xbox coming soon.</span></div>
     <div><b>Worldwide shipping</b><span>Shipping is billed separately after your build is finished.</span></div>
-    <div><b>3-month warranty</b><span>On the whole controller.</span></div>
+    <div><b>3-month warranty</b><span>On the whole controller. Opening the controller voids the warranty.</span></div>
   </div>
 
   <section class="section">
@@ -888,8 +891,8 @@ let suiStock = null;
    gallery: add more photo paths (other angles) to show thumbnails.
    To sell a new colorway, add an entry here AND add its sku to the Worker (pricing + inventory). */
 const SALE_VARIANTS = [
-  { id:"wattson", sku:"hs1_wattson", price:430, shell:"BO5 Wattson Theme Shell", shellType:"BO5 Theme Shell", color:"Wattson", name:"PS4 FPS",
-    swatch:"linear-gradient(135deg,#f7f6f2 0 52%,#e2b23c 52% 100%)", theme:"wattson", art:{shell:"#f1efe8", btn:"#e2b23c", glyph:"#3a2a00", accent:"#f2c230", trig:"#2a2a30"}, image:"./wattson_full_controller.jpg", gallery:["./wattson_full_controller.jpg"],
+  { id:"wattson", sku:"hs1_wattson", price:430, shell:"BO5 Wraith Theme Shell", shellType:"BO5 Theme Shell", color:"Wraith", name:"PS4 FPS",
+    swatch:"linear-gradient(135deg,#f7f6f2 0 52%,#e2b23c 52% 100%)", theme:"wattson", art:{shell:"#eeedf4", btn:"#6b3aa0", glyph:"#f1eaff", accent:"#8f5cff", trig:"#22202b"}, image:"./wattson_full_controller.jpg", gallery:["./wattson_full_controller.jpg"],
     imageAlt:"White Wattson-themed DualShock 4 controller with gold accent and character artwork", specs:[
     "HyperStrike Mainboard",
     "TMR Stick",
@@ -899,8 +902,8 @@ const SALE_VARIANTS = [
     "HML FPC",
     "2 Rear Buttons with Anti-Slip Dotted Button Caps"
   ]},
-  { id:"wraith", sku:"hs1_wraith", price:360, shell:"BO5 Wraith Theme Shell", shellType:"BO5 Theme Shell", color:"Wraith", name:"PS4 Claw",
-    swatch:"linear-gradient(135deg,#f4f3f8 0 52%,#2a2433 52% 70%,#6b3aa0 70% 100%)", theme:"wraith", art:{shell:"#eeedf4", btn:"#6b3aa0", glyph:"#f1eaff", accent:"#8f5cff", trig:"#22202b"}, image:"./wraith_full_controller.jpg", gallery:["./wraith_full_controller.jpg"],
+  { id:"wraith", sku:"hs1_wraith", price:360, shell:"BO5 Wattson Theme Shell", shellType:"BO5 Theme Shell", color:"Wattson", name:"PS4 Claw",
+    swatch:"linear-gradient(135deg,#f4f3f8 0 52%,#2a2433 52% 70%,#6b3aa0 70% 100%)", theme:"wraith", art:{shell:"#f1efe8", btn:"#e2b23c", glyph:"#3a2a00", accent:"#f2c230", trig:"#2a2a30"}, image:"./wraith_full_controller.jpg", gallery:["./wraith_full_controller.jpg"],
     imageAlt:"White Wraith-themed DualShock 4 controller with black and violet accents", specs:[
     "HyperStrike Mainboard",
     "TMR Stick",
@@ -1154,7 +1157,7 @@ function renderPDP(){
     ["Switches",[sw.full, sw.def, "Tactile Switch for the PS Button"].filter(Boolean).join("; ")],
     ["FPC","HML direct-plug FPC"],
     ["Rear buttons", hasRear ? "2, Anti-Slip Dotted Button caps" : "None included"],
-    ["Warranty","3 months on the whole controller"],
+    ["Warranty","3 months on the whole controller. Opening the controller voids the warranty."],
     ["Price",fmt(v.price)+" CAD"],
     ["Shipping","Billed separately after the build is finished"]
   ];
@@ -1598,7 +1601,7 @@ async function mountPayPal(){
 const FAQ_HTML = `
   <details><summary>Turnaround time</summary><p>Custom controllers are built in the order orders are placed. We will ship your controller within 1 week after it is finished.</p></details>
   <details><summary>Shipping</summary><p>We ship worldwide. Your payment now covers the build only. When your controller is finished and packed, we contact you to pay shipping, then ship it with tracking. International orders may be subject to local import duties and taxes. These are not included in the price and are the customer's responsibility.</p></details>
-  <details><summary>Warranty</summary><p>3-month warranty on the whole controller.</p></details>
+  <details><summary>Warranty</summary><p>3-month warranty on the whole controller. Opening or taking apart the controller voids the warranty.</p></details>
   <details><summary>PS5 and Xbox support</summary><p>Right now we build and sell PS4 (DualShock 4) controllers only. PS5 and Xbox controllers and customization are coming soon.</p></details>
   <details><summary>Contact Us</summary><p><a href="mailto:vectorforgecontroller@gmail.com">vectorforgecontroller@gmail.com</a></p></details>`;
 $$(".faq-slot").forEach(el=>el.innerHTML=FAQ_HTML);
