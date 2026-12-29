@@ -38,7 +38,7 @@ const PROMO_CAPTURE_RESERVATION_TTL_MS = 60 * 60 * 1000;
 const SALE_PRODUCTS = Object.freeze({
   wattson: Object.freeze({
     sku: "hs1_wattson",
-    price: 390,
+    price: 430,
     name: "PS4 FPS - BO5 Wattson Theme Shell",
     specs: [
       "HyperStrike Mainboard",
@@ -47,7 +47,7 @@ const SALE_PRODUCTS = Object.freeze({
       "Default-Size Switches on Share&Option and Touchpad Click",
       "Tactile Switch for the PS Button",
       "HML FPC",
-      "No Rear Buttons Included"
+      "2 Rear Buttons with Anti-Slip Dotted Button Caps"
     ]
   }),
   wraith: Object.freeze({
@@ -60,7 +60,7 @@ const SALE_PRODUCTS = Object.freeze({
       "Default-Size Switches on Face Buttons, D-Pad, Bumpers, Triggers, Share&Option and Touchpad Click",
       "Tactile Switch for the PS Button",
       "HML FPC",
-      "2 Rear Buttons with Anti-Slip Dotted Button Caps"
+      "No Rear Buttons Included"
     ]
   })
 });
