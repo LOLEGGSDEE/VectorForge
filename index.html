@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>VectorForge | Pro-Modded PS4 Controllers</title>
+<title>VectorForge | Pro-Modded PS4, PS5, Xbox Controllers</title>
 <meta name="claude:search" content="Storefront for a small brand that builds modded PS4 controllers. Visitors browse finished controllers, pick a shell design on a product page with specs further down, or build their own controller part by part with a live preview. Dark, bold gaming-store look similar to big controller brands.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,12 +41,12 @@ button{font:inherit;cursor:pointer;color:inherit}
 .menu-link{display:flex;align-items:center;gap:6px;height:100%;padding:0 14px;text-decoration:none;font-weight:800;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;color:#d9d9df;border-bottom:3px solid transparent;transition:color .15s,border-color .15s}
 .menu-link:hover,.menu>li:focus-within>.menu-link,.menu-link.active{color:#fff;border-bottom-color:var(--accent)}
 .menu-link .chev{width:10px;height:10px;opacity:.7}
-.mega{position:absolute;top:100%;left:-10px;min-width:520px;display:none;grid-template-columns:1fr 1fr;gap:0;background:#121215;border:1px solid var(--line);border-top:3px solid var(--accent);box-shadow:0 24px 50px rgba(0,0,0,.55)}
+.mega{position:absolute;top:100%;left:-10px;min-width:720px;display:none;grid-template-columns:1fr 1fr 1fr;gap:0;background:#121215;border:1px solid var(--line);border-top:3px solid var(--accent);box-shadow:0 24px 50px rgba(0,0,0,.55)}
 .has-mega:hover .mega,.has-mega:focus-within .mega{display:grid}
 .mega-col{padding:22px 24px;display:flex;flex-direction:column;gap:9px}
 .mega-col+.mega-col{border-left:1px solid var(--line)}
 .mega-head{display:flex;align-items:center;gap:10px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin-bottom:4px}
-.plat{display:inline-flex;align-items:center;justify-content:center;width:44px;height:30px;border-radius:6px;background:#fff;color:#000;font-family:var(--head);font-weight:800;font-size:17px;letter-spacing:0}
+.plat{display:inline-flex;align-items:center;justify-content:center;min-width:44px;padding:0 6px;height:30px;border-radius:6px;background:#fff;color:#000;font-family:var(--head);font-weight:800;font-size:17px;letter-spacing:0}
 .mega-col a{text-decoration:none;color:#c9c9d1;font-size:14px}
 .mega-col a:hover{color:#fff}
 .mega-all{margin-top:6px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:12px!important;color:#fff!important}
@@ -83,6 +83,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .hero-art{position:relative;display:flex;align-items:center;justify-content:center}
 .hero-art::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.09),transparent 65%)}
 .hero-art img{position:relative;width:100%;max-width:620px;filter:drop-shadow(0 40px 50px rgba(0,0,0,.6));transform:rotate(-6deg)}
+.hero-grid.solo{grid-template-columns:1fr;min-height:min(56vh,520px)}
 .hero-stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1)}
 .hero-stats div{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
 .hero-stats b{display:block;font-family:var(--head);font-size:30px;color:#fff;letter-spacing:.01em}
@@ -92,13 +93,13 @@ button{font:inherit;cursor:pointer;color:inherit}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px;flex-wrap:wrap}
 .section-head h2{font-size:clamp(36px,5vw,58px);margin:6px 0 0}
 
-.platforms{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.platforms{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
 .plat-tile{position:relative;overflow:hidden;min-height:230px;border-radius:6px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line);background:linear-gradient(135deg,#1a1d2b,#101015);text-decoration:none;transition:border-color .15s,transform .15s}
 a.plat-tile:hover{border-color:var(--accent);transform:translateY(-2px)}
 .plat-tile .big{font-family:var(--head);font-weight:800;font-size:96px;line-height:.8;letter-spacing:-.01em;color:#fff}
 .plat-tile.ps4 .big{color:#fff;text-shadow:0 0 40px rgba(76,116,255,.45)}
-.plat-tile.ps5{background:repeating-linear-gradient(135deg,#121216 0 14px,#15151a 14px 28px)}
-.plat-tile.ps5 .big{color:#3a3a42}
+.plat-tile.ps5,.plat-tile.xbox{background:repeating-linear-gradient(135deg,#121216 0 14px,#15151a 14px 28px)}
+.plat-tile.ps5 .big,.plat-tile.xbox .big{color:#3a3a42}
 .plat-tile .row{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
 .plat-tile p{margin:6px 0 0;color:var(--muted);font-size:14px;max-width:34ch}
 .plat-links{display:flex;gap:18px;flex-wrap:wrap}
@@ -406,7 +407,6 @@ legend .req.on{background:rgba(76,116,255,.18);color:#a9bcff}
 <body>
 
 <header class="site-header" id="site-header">
-  <div class="announce">Ready-built PS4 controllers · PS4 FPS and PS4 Claw from CA$360 <a href="#ps4">Shop now</a></div>
   <nav class="nav-bar" aria-label="Main">
     <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
@@ -428,6 +428,11 @@ legend .req.on{background:rgba(76,116,255,.18);color:#a9bcff}
             <span class="soon-tag" style="align-self:flex-start">Coming soon</span>
             <span class="muted" style="font-size:13.5px">PS5 controllers are on the way. Stay tuned on our Discord.</span>
           </div>
+          <div class="mega-col soon">
+            <div class="mega-head"><span class="plat">XBOX</span> Xbox</div>
+            <span class="soon-tag" style="align-self:flex-start">Coming soon</span>
+            <span class="muted" style="font-size:13.5px">Xbox controllers are on the way. Stay tuned on our Discord.</span>
+          </div>
         </div>
       </li>
       <li class="has-mega">
@@ -440,6 +445,10 @@ legend .req.on{background:rgba(76,116,255,.18);color:#a9bcff}
           </div>
           <div class="mega-col soon">
             <div class="mega-head"><span class="plat">PS5</span> PS5 Builder</div>
+            <span class="soon-tag" style="align-self:flex-start">Coming soon</span>
+          </div>
+          <div class="mega-col soon">
+            <div class="mega-head"><span class="plat">XBOX</span> Xbox Builder</div>
             <span class="soon-tag" style="align-self:flex-start">Coming soon</span>
           </div>
         </div>
@@ -459,18 +468,15 @@ legend .req.on{background:rgba(76,116,255,.18);color:#a9bcff}
 <!-- =================== HOME =================== -->
 <main id="page-home" data-page="home">
   <section class="hero">
-    <div class="wrap hero-grid">
+    <div class="wrap hero-grid solo">
       <div>
-        <div class="eyebrow">VectorForge · Hand-built PS4 controllers</div>
-        <h1 class="h-up">Modded<br>for <em>PS4</em>.<br>Built to win.</h1>
-        <p>DualShock 4 controllers rebuilt with 8K-polling mainboards, TMR sticks, full-size 3-pin microswitches and HML direct-plug FPC. Buy a finished build or pick every part yourself.</p>
+        <div class="eyebrow">VectorForge · Hand-built PS4, PS5, Xbox controllers</div>
+        <h1 class="h-up">Modded<br>for <em>PS4, PS5<br>Xbox</em>.<br>Built to win.</h1>
+        <p>Controllers rebuilt with 8K-polling mainboards, TMR sticks, full-size 3-pin microswitches and HML direct-plug FPC. Buy a finished build or pick every part yourself.</p>
         <div class="hero-ctas">
           <a class="btn pri" href="#ps4">Shop PS4</a>
           <a class="btn ghost" href="#custom">Customize</a>
         </div>
-      </div>
-      <div class="hero-art">
-        <img src="./wattson.png" alt="White Wattson-themed DualShock 4 controller with gold accent and character artwork" data-fallback="pad">
       </div>
     </div>
   </section>
@@ -491,6 +497,12 @@ legend .req.on{background:rgba(76,116,255,.18);color:#a9bcff}
             <div><span class="tag soon">Coming soon</span><p>PS5 controllers and customization are on the way. Stay tuned.</p></div>
           </div>
         </div>
+        <div class="plat-tile xbox" aria-label="Xbox coming soon">
+          <span class="big">XBOX</span>
+          <div class="row">
+            <div><span class="tag soon">Coming soon</span><p>Xbox controllers and customization are on the way. Stay tuned.</p></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -506,7 +518,7 @@ legend .req.on{background:rgba(76,116,255,.18);color:#a9bcff}
   </section>
 
   <div class="promo-strip">
-    <div><b>Ready-built controllers</b><span>PS4 FPS CA$390 and PS4 Claw CA$360.</span></div>
+    <div><b>Ready-built controllers</b><span>PS4 FPS CA$430 and PS4 Claw CA$360.</span></div>
     <div><b>Worldwide shipping</b><span>Shipping is billed separately after your build is finished.</span></div>
     <div><b>3-month warranty</b><span>On the whole controller.</span></div>
   </div>
@@ -517,7 +529,7 @@ legend .req.on{background:rgba(76,116,255,.18);color:#a9bcff}
         <div class="copy">
           <div class="eyebrow">Customize</div>
           <h2 class="h-up">Make it<br>yours.</h2>
-          <p>Choose your mainboard, shell color, switches, TMR sticks, tension and rear buttons. Your total updates as you build. PS4 only for now; PS5 coming soon.</p>
+          <p>Choose your mainboard, shell color, switches, TMR sticks, tension and rear buttons. Your total updates as you build. PS4 only for now; PS5 and Xbox coming soon.</p>
           <a class="btn white" href="#custom">Customize now</a>
         </div>
         <div class="art" id="banner-pad"></div>
@@ -546,7 +558,7 @@ legend .req.on{background:rgba(76,116,255,.18);color:#a9bcff}
         <div class="pdp-thumbs" id="pdp-thumbs"></div>
       </div>
       <div class="pdp-info">
-        <div class="badges"><span class="tag blue">PS4 · DualShock 4</span><span class="tag soon">PS5 coming soon</span><span class="tag">Ready-built</span></div>
+        <div class="badges"><span class="tag blue">PS4 · DualShock 4</span><span class="tag soon">PS5 &amp; Xbox coming soon</span><span class="tag">Ready-built</span></div>
         <h1 class="h-up" id="pdp-title">PS4 FPS</h1>
         <p class="pdp-sub" id="pdp-sub"></p>
         <div class="price-row"><span class="price" id="pdp-price"></span><span class="note">CAD · shipping billed separately</span></div>
@@ -575,34 +587,6 @@ legend .req.on{background:rgba(76,116,255,.18);color:#a9bcff}
       </div>
     </div>
   </div>
-
-  <!-- Overview: scroll down for features, then specs -->
-  <section class="wrap" aria-label="Overview">
-    <div class="feature-row">
-      <div class="f-art dark"><div class="metrics" style="max-width:420px">
-        <span class="full"><b>8K</b>Polling rate</span>
-        <span><b>0.090 ms</b>Stick latency</span><span><b>0.036 ms</b>Stick jitter</span>
-        <span><b>0.154 ms</b>Button latency</span><span><b>0.038 ms</b>Button jitter</span>
-      </div></div>
-      <div class="f-copy"><div class="eyebrow">Mainboard</div><h2 class="h-up">HyperStrike inside</h2><p>Every finished controller runs on the HyperStrike mainboard with an 8K polling rate. Measured stick latency is 0.090 ms with 0.036 ms jitter; button latency is 0.154 ms with 0.038 ms jitter.</p></div>
-    </div>
-    <div class="feature-row flip">
-      <div class="f-art dark" id="ov-stick"></div>
-      <div class="f-copy"><div class="eyebrow">Thumbsticks</div><h2 class="h-up">TMR sticks</h2><p>Contactless TMR magnetic sensing tracks movement without rubbing sensor contacts for smooth, precise input. Designed to help minimize stick drift and sensor wear for long-lasting performance.</p></div>
-    </div>
-    <div class="feature-row">
-      <div class="f-art"><img src="./full_size_microswitch.png" alt="Full-size mechanical microswitch"></div>
-      <div class="f-copy"><div class="eyebrow">Switches</div><h2 class="h-up">Microswitch clicks</h2><p id="ov-switch-copy"></p></div>
-    </div>
-    <div class="feature-row flip">
-      <div class="f-art"><img src="./hml_direct_plug_fpc.jpg" alt="HML direct-plug FPC"></div>
-      <div class="f-copy"><div class="eyebrow">Connection</div><h2 class="h-up">HML direct-plug FPC</h2><p>Direct-plug FPC locks securely into its connector, helping prevent loose contacts and dropouts.</p></div>
-    </div>
-    <div class="feature-row">
-      <div class="f-art"><img src="./bbc_rearbutton.png" alt="Anti-slip dotted rear button cap"></div>
-      <div class="f-copy"><div class="eyebrow">Rear buttons</div><h2 class="h-up" id="ov-rear-title"></h2><p id="ov-rear-copy"></p></div>
-    </div>
-  </section>
 
   <section class="specs-wrap" id="specs">
     <div class="wrap">
@@ -634,6 +618,7 @@ legend .req.on{background:rgba(76,116,255,.18);color:#a9bcff}
       <div class="plat-switch" role="group" aria-label="Platform">
         <button type="button" class="on" aria-pressed="true">PS4</button>
         <button type="button" disabled aria-disabled="true" title="PS5 coming soon">PS5 <span class="soon-tag">Coming soon</span></button>
+        <button type="button" disabled aria-disabled="true" title="Xbox coming soon">Xbox <span class="soon-tag">Coming soon</span></button>
       </div>
     </div>
   </div>
@@ -693,8 +678,8 @@ legend .req.on{background:rgba(76,116,255,.18);color:#a9bcff}
 
 <footer class="site-footer">
   <div class="wrap foot-grid">
-    <div><a class="logo" href="#home" style="color:#fff;font-size:26px;margin:0">Vector<span>Forge</span></a><p>Hand-built, pro-modded DualShock 4 controllers. PS5 coming soon.</p></div>
-    <div><h4>Shop</h4><a href="#ps4">PS4 Controllers</a><a href="#custom">Customize PS4</a><span>PS5 · Coming soon</span></div>
+    <div><a class="logo" href="#home" style="color:#fff;font-size:26px;margin:0">Vector<span>Forge</span></a><p>Hand-built, pro-modded PS4, PS5, Xbox controllers.</p></div>
+    <div><h4>Shop</h4><a href="#ps4">PS4 Controllers</a><a href="#custom">Customize PS4</a><span>PS5 · Coming soon</span><span>Xbox · Coming soon</span></div>
     <div><h4>Support</h4><a href="#home" data-scroll="faq">FAQ</a><a href="mailto:vectorforgecontroller@gmail.com">vectorforgecontroller@gmail.com</a></div>
     <div><h4>Community</h4><a href="./discord.html">Discord</a></div>
   </div>
@@ -840,8 +825,8 @@ let suiStock = null;
    gallery: add more photo paths (other angles) to show thumbnails.
    To sell a new colorway, add an entry here AND add its sku to the Worker (pricing + inventory). */
 const SALE_VARIANTS = [
-  { id:"wattson", sku:"hs1_wattson", price:390, shell:"BO5 Wattson Theme Shell", shellType:"BO5 Theme Shell", color:"Wattson", name:"PS4 FPS",
-    swatch:"linear-gradient(135deg,#f7f6f2 0 52%,#e2b23c 52% 100%)", theme:"wattson", image:"./wattson.png", gallery:["./wattson.png"],
+  { id:"wattson", sku:"hs1_wattson", price:430, shell:"BO5 Wattson Theme Shell", shellType:"BO5 Theme Shell", color:"Wattson", name:"PS4 FPS",
+    swatch:"linear-gradient(135deg,#f7f6f2 0 52%,#e2b23c 52% 100%)", theme:"wattson", image:"./wattson_full_controller.jpg", gallery:["./wattson_full_controller.jpg"],
     imageAlt:"White Wattson-themed DualShock 4 controller with gold accent and character artwork", specs:[
     "HyperStrike Mainboard",
     "TMR Stick",
@@ -849,17 +834,17 @@ const SALE_VARIANTS = [
     "Default-Size Switches on Share&Option and Touchpad Click",
     "Tactile Switch for the PS Button",
     "HML FPC",
-    "No Rear Buttons Included"
+    "2 Rear Buttons with Anti-Slip Dotted Button Caps"
   ]},
   { id:"wraith", sku:"hs1_wraith", price:360, shell:"BO5 Wraith Theme Shell", shellType:"BO5 Theme Shell", color:"Wraith", name:"PS4 Claw",
-    swatch:"linear-gradient(135deg,#f4f3f8 0 52%,#2a2433 52% 70%,#6b3aa0 70% 100%)", theme:"wraith", image:"./wraith.jpg", gallery:["./wraith.jpg"],
+    swatch:"linear-gradient(135deg,#f4f3f8 0 52%,#2a2433 52% 70%,#6b3aa0 70% 100%)", theme:"wraith", image:"./wraith_full_controller.jpg", gallery:["./wraith_full_controller.jpg"],
     imageAlt:"White Wraith-themed DualShock 4 controller with black and violet accents", specs:[
     "HyperStrike Mainboard",
     "TMR Stick",
     "Default-Size Switches on Face Buttons, D-Pad, Bumpers, Triggers, Share&Option and Touchpad Click",
     "Tactile Switch for the PS Button",
     "HML FPC",
-    "2 Rear Buttons with Anti-Slip Dotted Button Caps"
+    "No Rear Buttons Included"
   ]}
 ];
 let pdpVariant = SALE_VARIANTS[0].id;
@@ -992,7 +977,7 @@ function applyRoute(scrollTarget){
   $$("main[data-page]").forEach(m=>m.hidden = m.dataset.page!==r);
   document.body.className = "route-"+r;
   $$(".menu-link[data-nav]").forEach(a=>a.classList.toggle("active", a.dataset.nav===r));
-  document.title = r==="ps4" ? "PS4 Controllers | VectorForge" : r==="custom" ? "Customize PS4 Controller | VectorForge" : "VectorForge | Pro-Modded PS4 Controllers";
+  document.title = r==="ps4" ? "PS4 Controllers | VectorForge" : r==="custom" ? "Customize PS4 Controller | VectorForge" : "VectorForge | Pro-Modded PS4, PS5, Xbox Controllers";
   closeMenu();
   placeCheckout();
   render();
@@ -1087,17 +1072,9 @@ function renderPDP(){
     [ICON.rear, hasRear ? "2 rear buttons" : "No rear buttons"]
   ].map(([i,t])=>`<div>${i}<span>${t}</span></div>`).join("");
 
-  $("#ov-switch-copy").textContent = sw.full
-    ? `This build uses full-size 3-pin mouse microswitches ${sw.full.slice("Full-Size Microswitches ".length)}, for crisp actuation and responsive feel.${sw.def?" "+sw.def+".":""} The PS Button uses a tactile switch.`
-    : `${sw.def}. The PS Button uses a tactile switch. Full-size 3-pin microswitches are available in the custom builder.`;
-  $("#ov-rear-title").textContent = hasRear ? "2 rear buttons" : "Rear buttons";
-  $("#ov-rear-copy").textContent = hasRear
-    ? "Fitted with Anti-Slip Dotted Button caps. Firmware maps each rear button to any controller button."
-    : "This model ships without rear buttons. Pick the PS4 Claw, or add two rear buttons in the custom builder.";
-
   $("#spec-title").textContent = v.name;
   const rows = [
-    ["Platform","PS4 (DualShock 4) · PS5 coming soon"],
+    ["Platform","PS4 (DualShock 4) · PS5 and Xbox coming soon"],
     ["Shell",v.shell],
     ["Mainboard","HyperStrike · 8K polling rate"],
     ["Stick latency","0.090 ms (jitter 0.036 ms)"],
@@ -1552,13 +1529,11 @@ const FAQ_HTML = `
   <details><summary>Turnaround time</summary><p>Custom controllers are built in the order orders are placed. We will ship your controller within 1 week after it is finished.</p></details>
   <details><summary>Shipping</summary><p>We ship worldwide. Your payment now covers the build only. When your controller is finished and packed, we contact you to pay shipping, then ship it with tracking. International orders may be subject to local import duties and taxes. These are not included in the price and are the customer's responsibility.</p></details>
   <details><summary>Warranty</summary><p>3-month warranty on the whole controller.</p></details>
-  <details><summary>PS5 support</summary><p>Right now we build and sell PS4 (DualShock 4) controllers only. PS5 controllers and PS5 customization are coming soon.</p></details>
+  <details><summary>PS5 and Xbox support</summary><p>Right now we build and sell PS4 (DualShock 4) controllers only. PS5 and Xbox controllers and customization are coming soon.</p></details>
   <details><summary>Contact Us</summary><p><a href="mailto:vectorforgecontroller@gmail.com">vectorforgecontroller@gmail.com</a></p></details>`;
 $$(".faq-slot").forEach(el=>el.innerHTML=FAQ_HTML);
 $("#pad-holder").innerHTML = padSVG("pad-svg");
 $("#banner-pad").innerHTML = padSVG("");
-const stickArt = `<svg viewBox="0 0 200 160" style="width:60%"><circle cx="100" cy="80" r="62" fill="#14151c" stroke="#3a4170" stroke-width="3"/><circle cx="100" cy="80" r="44" fill="#1e2233" stroke="#4c74ff" stroke-width="2" stroke-dasharray="4 6"/><circle cx="100" cy="80" r="26" fill="#0d0d11" stroke="rgba(255,255,255,.2)" stroke-width="2"/><path d="M40 80h-18M178 80h-18M100 20V2M100 158v-18" stroke="#4c74ff" stroke-width="2"/></svg>`;
-$("#ov-stick").innerHTML = stickArt;
 
 applyRoute();
 refreshInventory();
