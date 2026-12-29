@@ -38,7 +38,7 @@ const PROMO_CAPTURE_RESERVATION_TTL_MS = 60 * 60 * 1000;
 const SALE_PRODUCTS = Object.freeze({
   wattson: Object.freeze({
     sku: "hs1_wattson",
-    price: 430,
+    price: 450,
     name: "PS4 FPS - BO5 Wraith Theme Shell",
     specs: [
       "HyperStrike Mainboard",
