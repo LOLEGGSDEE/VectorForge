@@ -5,22 +5,29 @@
 //   PAYPAL_CLIENT_ID  (secret or plain variable; this is the PayPal app client ID)
 //   PAYPAL_SECRET     (secret; never expose this in the browser)
 //   PAYPAL_ENV        optional: "sandbox" for testing; defaults to "live"
-//   INVENTORY_ADMIN_TOKEN  temporary secret for the one-time stock restore route
+//   INVENTORY_ADMIN_TOKEN  secret used to set stock counts (restock) with POST /admin/set-stock
 //
-// Temporary recovery: POST /admin/restore-test-stock with a Bearer token to restore
-// the production HS1 count to 2 once. Remove this route and token after use.
+// Restock / set stock: POST /admin/set-stock with header "Authorization: Bearer <INVENTORY_ADMIN_TOKEN>"
+// and JSON body {"sku":"hs1_wattson","stock":5}. Allowed skus: hs1_wattson (PS4 FPS),
+// hs1_wraith (PS4 Claw), hs2_prebuild, sui. Without the right token the route answers 404.
 //
-// Important: catalog entries with stock: 0 are blocked server-side. HS1 stock is
-// persisted in a Durable Object and decremented after PayPal capture completes.
+// Important: catalog entries with stock: 0 are blocked server-side. Each ready-built model
+// (PS4 FPS, PS4 Claw) has its own stock count, persisted in a Durable Object and decremented
+// by 1 after each completed PayPal capture.
 // This design does not reserve stock during checkout; simultaneous captures can
 // still require a manual refund if the final unit is sold. Promo uses are separately
 // capped in the same Durable Object and counted only after a completed PayPal capture.
 
 const CURRENCY = "CAD";
-// HS1's existing shared stock counter remains at 2. Each one-off configuration
-// uses a virtual SKU backed by that same counter plus a permanent sold marker.
-// Keep hs2_prebuild as the shared Custom HS2 stock key and for historical orders.
-const INITIAL_STOCK = Object.freeze({ hs1: 2, hs2_prebuild: 10, sui: 10 });
+// Each SKU has its own stock counter. INITIAL_STOCK seeds a counter only the first time it is
+// read. hs1 is the old shared clearance counter, kept only so the site's inventory response
+// stays compatible and old orders still resolve.
+// hs1_wattson / hs1_wraith: when their own counter does not exist yet, they start from the old
+// clearance state (1 if that design was still available, otherwise 0), so nothing changes on
+// the site until you set real counts with /admin/set-stock.
+const INITIAL_STOCK = Object.freeze({ hs1: 2, hs1_wattson: null, hs1_wraith: null, hs2_prebuild: 10, sui: 10 });
+const ADMIN_STOCK_SKUS = Object.freeze(["hs1_wattson", "hs1_wraith", "hs2_prebuild", "sui"]);
+const MAX_STOCK = 10000;
 const PROMO_CODES = Object.freeze({
   OYANA: Object.freeze({ percentOff: 10, maxUses: 2 }),
   ISCENTRAL: Object.freeze({ percentOff: 5, maxUses: 5 })
@@ -58,10 +65,26 @@ const SALE_PRODUCTS = Object.freeze({
   })
 });
 const SALE_PRODUCT_BY_SKU = new Map(Object.values(SALE_PRODUCTS).map(product => [product.sku, product]));
-const baseInventorySku = sku => SALE_PRODUCT_BY_SKU.has(sku) ? "hs1" : sku;
-const hasInventorySku = sku => typeof sku === "string" && (
-  Object.prototype.hasOwnProperty.call(INITIAL_STOCK, sku) || SALE_PRODUCT_BY_SKU.has(sku)
-);
+const hasInventorySku = sku => typeof sku === "string" && Object.prototype.hasOwnProperty.call(INITIAL_STOCK, sku);
+
+// Reads (and seeds if missing) the stock counter for one SKU inside a storage transaction.
+async function readStock(tx, sku) {
+  const key = `stock:${sku}`;
+  let stock = await tx.get(key);
+  if (stock === undefined) {
+    if (SALE_PRODUCT_BY_SKU.has(sku)) {
+      // One-time migration from the old shared clearance counter + sold marker.
+      let legacy = await tx.get("stock:hs1");
+      if (legacy === undefined) legacy = INITIAL_STOCK.hs1;
+      const sold = await tx.get(`sold:${sku}`);
+      stock = Number.isInteger(legacy) && legacy > 0 && !sold ? 1 : 0;
+    } else {
+      stock = INITIAL_STOCK[sku];
+    }
+    await tx.put(key, stock);
+  }
+  return stock;
+}
 const rearButtonQty = sel => Number(String(sel?.pad || "n0").slice(1)) || 0;
 
 const CATALOG = [
@@ -457,41 +480,31 @@ export class InventoryDO {
       if (!hasInventorySku(sku)) {
         return jsonResponse({ error: "Invalid inventory SKU." }, 400);
       }
-      const baseSku = baseInventorySku(sku);
-      const stockKey = `stock:${baseSku}`;
       const result = await this.ctx.storage.transaction(async tx => {
-        let stock = await tx.get(stockKey);
-        if (stock === undefined) {
-          stock = INITIAL_STOCK[baseSku];
-          await tx.put(stockKey, stock);
-        }
-        const isVariant = SALE_PRODUCT_BY_SKU.has(sku);
-        const sold = isVariant ? await tx.get(`sold:${sku}`) : false;
-        return {
-          available: isVariant ? (stock > 0 && !sold ? 1 : 0) : stock,
-          totalAvailable: stock
-        };
+        const stock = await readStock(tx, sku);
+        return { available: stock, totalAvailable: stock };
       });
-      if (!Number.isInteger(result.available) || result.available < 0 ||
-          !Number.isInteger(result.totalAvailable) || result.totalAvailable < 0) {
-        return jsonResponse({ error: `Stored ${baseSku} inventory value is invalid.` }, 500);
+      if (!Number.isInteger(result.available) || result.available < 0) {
+        return jsonResponse({ error: `Stored ${sku} inventory value is invalid.` }, 500);
       }
       return jsonResponse({ sku, ...result });
     }
 
-    if (url.pathname === "/admin/restore-test-stock") {
-      const result = await this.ctx.storage.transaction(async tx => {
-        const markerKey = "admin:restore-sandbox-test-stock-v1";
-        const alreadyRestored = await tx.get(markerKey);
-        const currentStock = await tx.get("stock:hs1");
-        if (alreadyRestored) {
-          return { state: "already_restored", stockRemaining: currentStock };
-        }
-        await tx.put("stock:hs1", INITIAL_STOCK.hs1);
-        await tx.put(markerKey, { restoredAt: Date.now(), stock: INITIAL_STOCK.hs1 });
-        return { state: "restored", stockRemaining: INITIAL_STOCK.hs1 };
+    if (url.pathname === "/admin/set-stock") {
+      const sku = body.sku;
+      const stock = body.stock;
+      if (!ADMIN_STOCK_SKUS.includes(sku)) {
+        return jsonResponse({ error: `sku must be one of: ${ADMIN_STOCK_SKUS.join(", ")}` }, 400);
+      }
+      if (!Number.isInteger(stock) || stock < 0 || stock > MAX_STOCK) {
+        return jsonResponse({ error: `stock must be a whole number from 0 to ${MAX_STOCK}.` }, 400);
+      }
+      const previous = await this.ctx.storage.transaction(async tx => {
+        const before = await readStock(tx, sku);
+        await tx.put(`stock:${sku}`, stock);
+        return before;
       });
-      return jsonResponse(result);
+      return jsonResponse({ ok: true, sku, previousStock: previous, stock });
     }
 
     if (url.pathname === "/record-order") {
@@ -629,22 +642,12 @@ export class InventoryDO {
         if (record.sku !== null && !hasInventorySku(record.sku)) {
           throw new Error("Stored inventory SKU is invalid.");
         }
-        const isVariant = record.sku !== null && SALE_PRODUCT_BY_SKU.has(record.sku);
-        const baseSku = record.sku === null ? null : baseInventorySku(record.sku);
-        const stockKey = baseSku === null ? null : `stock:${baseSku}`;
         if (record.state === "captured") {
-          const totalStock = stockKey ? await tx.get(stockKey) : undefined;
-          const variantSold = isVariant ? await tx.get(`sold:${record.sku}`) : false;
-          const stockRemaining = isVariant
-            ? (variantSold || totalStock === 0 ? 0 : 1)
-            : totalStock;
+          const current = record.sku === null ? undefined : await tx.get(`stock:${record.sku}`);
           return {
             state: "already_captured",
             sku: record.sku,
-            stockRemaining: Number.isInteger(stockRemaining) && stockRemaining >= 0
-              ? stockRemaining
-              : record.stockRemaining,
-            totalStockRemaining: totalStock
+            stockRemaining: Number.isInteger(current) && current >= 0 ? current : record.stockRemaining
           };
         }
         if (record.state === "out_of_stock_after_capture") {
@@ -667,41 +670,27 @@ export class InventoryDO {
           return { state: "no_stock_item", sku: null };
         }
 
-        let stock = await tx.get(stockKey);
-        if (stock === undefined) {
-          stock = INITIAL_STOCK[baseSku];
-          await tx.put(stockKey, stock);
-        }
+        const stock = await readStock(tx, record.sku);
         if (!Number.isInteger(stock) || stock < 0) {
-          throw new Error(`Stored ${baseSku} inventory value is invalid.`);
-        }
-        if (isVariant && await tx.get(`sold:${record.sku}`)) {
-          await tx.put(key, { ...record, state: "out_of_stock_after_capture", capturedAt: Date.now() });
-          return { state: "out_of_stock", sku: record.sku, stockRemaining: 0, totalStockRemaining: stock };
+          throw new Error(`Stored ${record.sku} inventory value is invalid.`);
         }
         if (stock === 0) {
           await tx.put(key, { ...record, state: "out_of_stock_after_capture", capturedAt: Date.now() });
-          return { state: "out_of_stock", sku: record.sku, stockRemaining: 0, totalStockRemaining: 0 };
+          return { state: "out_of_stock", sku: record.sku, stockRemaining: 0 };
         }
 
         const remaining = stock - 1;
-        await tx.put(stockKey, remaining);
-        if (isVariant) {
-          await tx.put(`sold:${record.sku}`, { orderID, soldAt: Date.now() });
-        }
-        const variantStockRemaining = isVariant ? 0 : remaining;
+        await tx.put(`stock:${record.sku}`, remaining);
         await tx.put(key, {
           ...record,
           state: "captured",
-          stockRemaining: variantStockRemaining,
-          totalStockRemaining: remaining,
+          stockRemaining: remaining,
           capturedAt: Date.now()
         });
         return {
           state: "decremented",
           sku: record.sku,
-          stockRemaining: variantStockRemaining,
-          totalStockRemaining: remaining
+          stockRemaining: remaining
         };
       });
       return jsonResponse(result);
@@ -717,7 +706,7 @@ export default {
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: corsHeaders() });
     }
-    if (url.pathname === "/admin/restore-test-stock") {
+    if (url.pathname === "/admin/set-stock") {
       if (request.method !== "POST") {
         return jsonResponse({ error: "Method not allowed" }, 405);
       }
@@ -726,17 +715,26 @@ export default {
       if (!tokenMatches(env.INVENTORY_ADMIN_TOKEN, suppliedToken)) {
         return jsonResponse({ error: "Not found" }, 404);
       }
+      let adminBody;
       try {
-        const result = await inventoryRequest(env, "/admin/restore-test-stock");
+        adminBody = await request.json();
+      } catch {
+        return jsonResponse({ error: "Request body must be valid JSON." }, 400);
+      }
+      if (!isRecord(adminBody)) {
+        return jsonResponse({ error: "Request body must be a JSON object." }, 400);
+      }
+      try {
+        const result = await inventoryRequest(env, "/admin/set-stock", { sku: adminBody.sku, stock: adminBody.stock });
         return jsonResponse(result.data, result.response.status);
       } catch (error) {
-        return jsonResponse({ error: error?.message || "Inventory restore failed." }, 500);
+        return jsonResponse({ error: error?.message || "Setting stock failed." }, 500);
       }
     }
     if (request.method === "GET" && url.pathname === "/inventory") {
       try {
         const stock = {};
-        const skus = [...Object.keys(INITIAL_STOCK), ...SALE_PRODUCT_BY_SKU.keys()];
+        const skus = Object.keys(INITIAL_STOCK);
         for (const sku of skus) {
           const result = await inventoryRequest(env, "/check-stock", { sku });
           if (!result.response.ok || !Number.isInteger(result.data.available) || result.data.available < 0) {
