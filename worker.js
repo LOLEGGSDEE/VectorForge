@@ -39,7 +39,7 @@ const SALE_PRODUCTS = Object.freeze({
   wattson: Object.freeze({
     sku: "hs1_wattson",
     price: 430,
-    name: "PS4 FPS - BO5 Wattson Theme Shell",
+    name: "PS4 FPS - BO5 Wraith Theme Shell",
     specs: [
       "HyperStrike Mainboard",
       "TMR Stick",
@@ -53,7 +53,7 @@ const SALE_PRODUCTS = Object.freeze({
   wraith: Object.freeze({
     sku: "hs1_wraith",
     price: 360,
-    name: "PS4 Claw - BO5 Wraith Theme Shell",
+    name: "PS4 Claw - BO5 Wattson Theme Shell",
     specs: [
       "HyperStrike Mainboard",
       "TMR Stick",
