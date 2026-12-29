@@ -83,7 +83,10 @@ button{font:inherit;cursor:pointer;color:inherit}
 .hero-art{position:relative;display:flex;align-items:center;justify-content:center}
 .hero-art::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.09),transparent 65%)}
 .hero-art img{position:relative;width:100%;max-width:620px;filter:drop-shadow(0 40px 50px rgba(0,0,0,.6));transform:rotate(-6deg)}
-.hero-grid.solo{grid-template-columns:1fr;min-height:min(56vh,520px)}
+.hero-neon{position:relative;display:flex;align-items:center;justify-content:center}
+.hero-neon::before{content:"";position:absolute;width:85%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(76,116,255,.28),transparent 65%);animation:pulse 4s ease-in-out infinite}
+.hero-neon .pad{position:relative;width:100%;max-width:620px;filter:drop-shadow(0 0 14px rgba(91,130,255,.7));animation:hover 6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
 .hero-stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1)}
 .hero-stats div{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
 .hero-stats b{display:block;font-family:var(--head);font-size:30px;color:#fff;letter-spacing:.01em}
@@ -107,7 +110,7 @@ a.plat-tile:hover{border-color:var(--accent);transform:translateY(-2px)}
 .prod-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .prod-card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;text-decoration:none;transition:border-color .15s,transform .15s}
 .prod-card:hover{border-color:#4a4a55;transform:translateY(-3px)}
-.prod-art{position:relative;aspect-ratio:4/3;background:linear-gradient(160deg,var(--light2),var(--light));display:flex;align-items:center;justify-content:center;padding:22px}
+.prod-art{position:relative;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(160deg,var(--light2),var(--light));display:flex;align-items:center;justify-content:center;padding:22px}
 .prod-art img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 16px rgba(0,0,0,.2));transition:transform .3s}
 .prod-card:hover .prod-art img{transform:scale(1.04)}
 .prod-art .tag{position:absolute;top:12px;left:12px;z-index:2}
@@ -176,12 +179,22 @@ footer.site-footer{border-top:1px solid var(--line);background:#060607;margin-to
 .crumbs a:hover{color:#fff}
 .pdp-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;padding-top:18px;padding-bottom:60px;align-items:start}
 .pdp-gallery{position:sticky;top:96px}
-.pdp-stage{position:relative;aspect-ratio:1/1;max-height:76vh;width:100%;border-radius:6px;background:linear-gradient(160deg,var(--light2),var(--light));display:flex;align-items:center;justify-content:center;padding:6%;overflow:hidden}
-.pdp-stage.wattson{background:radial-gradient(ellipse at 18% 8%,rgba(243,202,70,.22),transparent 45%),linear-gradient(160deg,#fff,#f1efe6)}
-.pdp-stage.wraith{background:radial-gradient(ellipse at 85% 10%,rgba(120,71,159,.2),transparent 45%),linear-gradient(160deg,#fff,#efedf5)}
+.pdp-stage{position:relative;aspect-ratio:1/1;max-height:76vh;width:100%;border-radius:6px;background:#0b0b0f;display:flex;align-items:center;justify-content:center;padding:6%;overflow:hidden}
+.pdp-stage.wattson-old{background:radial-gradient(ellipse at 18% 8%,rgba(243,202,70,.22),transparent 45%),linear-gradient(160deg,#fff,#f1efe6)}
+.pdp-stage.wraith-old{background:radial-gradient(ellipse at 85% 10%,rgba(120,71,159,.2),transparent 45%),linear-gradient(160deg,#fff,#efedf5)}
 .pdp-stage img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 26px 22px rgba(0,0,0,.22));transition:opacity .25s,transform .35s}
 .pdp-stage img.swap{opacity:0;transform:scale(.97)}
-.pdp-stage .tag{position:absolute;top:16px;left:16px;z-index:2}
+.pdp-stage .tag{position:absolute;top:16px;left:16px;z-index:3}
+.art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--a) 38%,transparent),transparent 62%),linear-gradient(160deg,#15161d,#0b0b0f 70%)}
+.art::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(ellipse at 50% 60%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 60%,#000 20%,transparent 75%)}
+.art::after{content:"";position:absolute;left:18%;right:18%;bottom:13%;height:18px;border-radius:50%;background:rgba(0,0,0,.7);filter:blur(14px)}
+.art-word{position:absolute;top:50%;left:50%;transform:translate(-50%,-56%);font-family:var(--head);font-weight:800;font-size:clamp(90px,17vw,240px);line-height:.8;letter-spacing:.02em;color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--a) 55%,transparent);white-space:nowrap;opacity:.55;user-select:none}
+.prod-art .art-word{font-size:clamp(70px,10vw,130px)}
+.art .pad{position:relative;z-index:2;width:80%;height:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.6)) drop-shadow(0 0 30px color-mix(in srgb,var(--a) 35%,transparent));animation:hover 5s ease-in-out infinite}
+.art-chips{position:absolute;z-index:3;right:12px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.art-chips span{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:3px;background:rgba(0,0,0,.55);border:1px solid color-mix(in srgb,var(--a) 60%,transparent);color:#fff}
+@keyframes hover{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(-1deg)}}
+.prod-card:hover .art .pad{animation-duration:2.5s}
 .pdp-thumbs{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
 .pdp-thumbs button{width:82px;height:82px;border-radius:4px;border:2px solid transparent;background:var(--light);padding:6px}
 .pdp-thumbs button[aria-pressed=true]{border-color:var(--accent)}
@@ -234,6 +247,21 @@ footer.site-footer{border-top:1px solid var(--line);background:#060607;margin-to
 .compare th{font-family:var(--head);font-size:22px;text-transform:uppercase;letter-spacing:.02em}
 .compare td:first-child{font-weight:900;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);width:200px}
 .compare-scroll{overflow-x:auto}
+.fs{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;margin-top:60px;padding:40px;border:1px solid var(--line);border-radius:8px;background:radial-gradient(ellipse at 85% 50%,rgba(76,116,255,.22),transparent 60%),linear-gradient(160deg,#121320,#0b0b0f)}
+.fs h2{font-size:clamp(40px,5vw,64px);margin:8px 0 14px}
+.fs-copy>p{color:#c4c4cc;max-width:56ch;margin:0 0 18px}
+.fs-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.fs-points div{padding:14px;border:1px solid rgba(91,130,255,.3);border-radius:6px;background:rgba(76,116,255,.08)}
+.fs-points b{display:block;font-family:var(--head);font-size:21px;text-transform:uppercase;letter-spacing:.02em}
+.fs-points span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.fs-where{font-size:14px;color:var(--muted);margin:0}
+.fs-where b{color:#fff}.fs-where a{color:#8fa8ff}
+.fs-art{display:flex;justify-content:center}
+.fs-svg{width:100%;max-width:400px;filter:drop-shadow(0 0 22px rgba(91,130,255,.45));animation:hover 5s ease-in-out infinite}
+.fs-plunger{animation:press 1.6s ease-in-out infinite}
+@keyframes press{0%,60%,100%{transform:translateY(0)}70%,80%{transform:translateY(7px)}}
+.fs-label{fill:#8aa6ff;font:800 13px var(--font);letter-spacing:.2em}
+@media(max-width:860px){.fs{grid-template-columns:1fr;padding:26px}.fs-art{order:-1}.fs-points{grid-template-columns:1fr}}
 .placeholder{border:1.5px dashed #4b4b55;border-radius:6px;padding:22px;color:var(--muted);background:rgba(255,255,255,.02)}
 .placeholder b{color:var(--warn)}
 
@@ -288,23 +316,32 @@ footer.site-footer{border-top:1px solid var(--line);background:#060607;margin-to
 .preview-stage::after{content:"";position:absolute;left:12%;right:12%;bottom:9%;height:16px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(12px)}
 .preview-stage .step-pill{position:absolute;top:14px;left:14px;z-index:2}
 .preview-stage .back-pill{position:absolute;top:14px;right:14px;z-index:2;max-width:55%;text-align:right}
-#pad-svg{position:relative;z-index:1;width:88%;height:auto;--shell:#1c1c1f;--btn:#e9ecf2;--btnbg:rgba(255,255,255,.10);--hl:#4c74ff}
-#pad-svg .body{fill:var(--shell);transition:fill .35s}
-#pad-svg .body-edge{fill:none;stroke:rgba(255,255,255,.14);stroke-width:1.5}
-#pad-svg .shade{fill:url(#padShade)}
-#pad-svg .part{fill:var(--btnbg);stroke:rgba(255,255,255,.12);stroke-width:1;transition:stroke .2s,fill .2s}
-#pad-svg .glyph{fill:none;stroke:var(--btn);stroke-width:2;opacity:.85}
-#pad-svg .stick-cap{fill:#121215;stroke:rgba(255,255,255,.16);stroke-width:1.5}
-#pad-svg .stick-ring{fill:none;stroke:rgba(255,255,255,.08);stroke-width:5}
-#pad-svg .trig{fill:#151518;stroke:rgba(255,255,255,.15);stroke-width:1}
-#pad-svg .rear{fill:var(--hl);opacity:0;transition:opacity .25s}
-#pad-svg.has-rear .rear{opacity:.95}
-#pad-svg .hl{transition:stroke .2s,filter .2s}
+#pad-svg{position:relative;z-index:1;width:88%;height:auto}
+.pad{--shell:#1c1c1f;--btn:#e9ecf2;--btnbg:rgba(255,255,255,.10);--hl:#4c74ff;--stick:#121215;--trig:#151518}
+.pad .body{fill:var(--shell);transition:fill .35s}
+.pad .body-edge{fill:none;stroke:rgba(255,255,255,.14);stroke-width:1.5}
+.pad .part{fill:var(--btnbg);stroke:rgba(255,255,255,.12);stroke-width:1;transition:stroke .2s,fill .2s}
+.pad .glyph{fill:none;stroke:var(--btn);stroke-width:2;opacity:.85}
+.pad .stick-cap{fill:var(--stick);stroke:rgba(255,255,255,.16);stroke-width:1.5}
+.pad .stick-ring{fill:none;stroke:rgba(255,255,255,.08);stroke-width:5}
+.pad .trig{fill:var(--trig);stroke:rgba(255,255,255,.15);stroke-width:1}
+.pad .rear{fill:var(--hl);opacity:0;transition:opacity .25s}
+.pad.has-rear .rear{opacity:.95}
+.pad .board-chip{opacity:0;transition:opacity .25s}
+.pad.neon .body{fill:rgba(76,116,255,.05);stroke:#5b82ff;stroke-width:2.2}
+.pad.neon .body-edge{stroke:none}
+.pad.neon .part,.pad.neon .trig,.pad.neon .stick-cap{fill:rgba(76,116,255,.08);stroke:#8aa6ff;stroke-width:1.6}
+.pad.neon .stick-ring{stroke:rgba(91,130,255,.35);stroke-width:2}
+.pad.neon .glyph{stroke:#c6d3ff;opacity:1}
+.pad.neon .rear{fill:#5b82ff;opacity:.9}
+.pad.neon .board-chip{display:none}
+.pad.neon path,.pad.neon rect,.pad.neon circle{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pad .hl{transition:stroke .2s,filter .2s}
 #pad-svg[data-step="0"] .hl-board,#pad-svg[data-step="1"] .hl-body{stroke:var(--hl)!important;stroke-width:3!important;filter:drop-shadow(0 0 10px rgba(76,116,255,.8))}
 #pad-svg[data-step="0"] .hl-board{stroke-dasharray:8 6}
 #pad-svg[data-step="2"] .hl-extra,#pad-svg[data-step="3"] .hl-trig,#pad-svg[data-step="4"] .hl-face,#pad-svg[data-step="5"] .hl-stick,#pad-svg[data-step="6"] .hl-rear{stroke:var(--hl)!important;stroke-width:2.5!important;filter:drop-shadow(0 0 8px rgba(76,116,255,.9))}
 #pad-svg[data-step="6"] .rear{opacity:.95}
-#pad-svg .board-chip{opacity:0;transition:opacity .25s}
 #pad-svg[data-step="0"] .board-chip{opacity:1}
 .build-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .build-facts div{padding:9px 11px;background:var(--panel);border:1px solid var(--line);border-radius:4px;font-size:12.5px;min-width:0}
@@ -361,7 +398,7 @@ legend .req.on{background:rgba(76,116,255,.18);color:#a9bcff}
 
 @media(max-width:1020px){
   .hero-grid,.banner-custom,.pdp-top,.builder,.feature-row{grid-template-columns:1fr}
-  .hero-art{order:-1}.hero-art img{max-width:440px}
+  .hero-neon{order:-1}.hero-neon .pad{max-width:440px}
   .hero-grid{min-height:0}
   .pdp-gallery,.preview{position:static}
   .feature-row.flip .f-art{order:0}
@@ -468,7 +505,7 @@ legend .req.on{background:rgba(76,116,255,.18);color:#a9bcff}
 <!-- =================== HOME =================== -->
 <main id="page-home" data-page="home">
   <section class="hero">
-    <div class="wrap hero-grid solo">
+    <div class="wrap hero-grid">
       <div>
         <div class="eyebrow">VectorForge · Hand-built PS4, PS5, Xbox controllers</div>
         <h1 class="h-up">Modded<br>for <em>PS4, PS5<br>Xbox</em>.<br>Built to win.</h1>
@@ -478,6 +515,7 @@ legend .req.on{background:rgba(76,116,255,.18);color:#a9bcff}
           <a class="btn ghost" href="#custom">Customize</a>
         </div>
       </div>
+      <div class="hero-neon" id="hero-neon" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -518,7 +556,7 @@ legend .req.on{background:rgba(76,116,255,.18);color:#a9bcff}
   </section>
 
   <div class="promo-strip">
-    <div><b>Ready-built controllers</b><span>PS4 FPS CA$430 and PS4 Claw CA$360.</span></div>
+    <div><b>Mod it your way</b><span>Highly customizable PS4, PS5 and Xbox controller mods. PS5 and Xbox coming soon.</span></div>
     <div><b>Worldwide shipping</b><span>Shipping is billed separately after your build is finished.</span></div>
     <div><b>3-month warranty</b><span>On the whole controller.</span></div>
   </div>
@@ -553,7 +591,6 @@ legend .req.on{background:rgba(76,116,255,.18);color:#a9bcff}
       <div class="pdp-gallery">
         <div class="pdp-stage" id="pdp-stage">
           <span class="tag" id="pdp-stage-tag">PS4</span>
-          <img id="pdp-img" src="" alt="">
         </div>
         <div class="pdp-thumbs" id="pdp-thumbs"></div>
       </div>
@@ -596,9 +633,35 @@ legend .req.on{background:rgba(76,116,255,.18);color:#a9bcff}
       <div class="section-head" style="margin-top:50px"><div><div class="eyebrow">Compare</div><h2 class="h-up">Compare models</h2></div></div>
       <div class="compare-scroll"><table class="compare" id="compare"></table></div>
 
-      <div class="section-head" style="margin-top:50px"><div><div class="eyebrow">In the box</div><h2 class="h-up">What's in the box</h2></div></div>
-      <!-- PLACEHOLDER: replace with the real box contents (e.g. controller, cable). -->
-      <div class="placeholder"><b>[Placeholder]</b> List what ships in the box here, for example the controller and any cable or spare caps.</div>
+      <div class="fs" id="full-size">
+        <div class="fs-copy">
+          <div class="eyebrow">Switch upgrade</div>
+          <h2 class="h-up">Full-size<br>microswitches</h2>
+          <p>We support full-size 3-pin mouse microswitch mods in addition to Surface-Mount Device switches. A full-size switch is the larger, standalone 3-pin switch used in gaming mice, fitted under your buttons in place of the small surface-mount switches.</p>
+          <div class="fs-points">
+            <div><b>Crisp actuation</b><span>A clear, defined click on every press.</span></div>
+            <div><b>Superior feel</b><span>Firm, consistent feedback you can feel.</span></div>
+            <div><b>Longer lifespan</b><span>Built to last much longer than SMD switches.</span></div>
+          </div>
+          <p class="fs-where">On the <b>PS4 FPS</b>: face buttons, D-Pad, bumpers and triggers. In <a href="#custom">Customize</a>, pick Full-Size Microswitch for any of those buttons.</p>
+        </div>
+        <div class="fs-art" aria-hidden="true">
+          <svg viewBox="0 0 360 300" class="fs-svg">
+            <defs>
+              <linearGradient id="fsBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f45"/><stop offset="1" stop-color="#14161f"/></linearGradient>
+              <linearGradient id="fsTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4266"/><stop offset="1" stop-color="#1d2133"/></linearGradient>
+            </defs>
+            <g class="fs-switch">
+              <path d="M70 120 L180 70 L290 120 L290 190 L180 240 L70 190 Z" fill="url(#fsBody)" stroke="#5b82ff" stroke-width="2"/>
+              <path d="M70 120 L180 70 L290 120 L180 170 Z" fill="url(#fsTop)" stroke="#5b82ff" stroke-width="2"/>
+              <path d="M180 170 L180 240" stroke="#5b82ff" stroke-width="2"/>
+              <g class="fs-plunger"><path d="M160 108 L180 99 L200 108 L180 117 Z" fill="#4c74ff"/><path d="M160 108 L160 96 L180 87 L200 96 L200 108 L180 117 Z" fill="none" stroke="#8aa6ff" stroke-width="2"/><path d="M160 96 L180 105 L200 96" fill="none" stroke="#8aa6ff" stroke-width="2"/></g>
+              <path d="M110 205 L110 250 M150 222 L150 267 M230 222 L230 267" stroke="#c6d3ff" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <text x="180" y="292" text-anchor="middle" class="fs-label">3-PIN · FULL-SIZE</text>
+          </svg>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -826,7 +889,7 @@ let suiStock = null;
    To sell a new colorway, add an entry here AND add its sku to the Worker (pricing + inventory). */
 const SALE_VARIANTS = [
   { id:"wattson", sku:"hs1_wattson", price:430, shell:"BO5 Wattson Theme Shell", shellType:"BO5 Theme Shell", color:"Wattson", name:"PS4 FPS",
-    swatch:"linear-gradient(135deg,#f7f6f2 0 52%,#e2b23c 52% 100%)", theme:"wattson", image:"./wattson_full_controller.jpg", gallery:["./wattson_full_controller.jpg"],
+    swatch:"linear-gradient(135deg,#f7f6f2 0 52%,#e2b23c 52% 100%)", theme:"wattson", art:{shell:"#f1efe8", btn:"#e2b23c", glyph:"#3a2a00", accent:"#f2c230", trig:"#2a2a30"}, image:"./wattson_full_controller.jpg", gallery:["./wattson_full_controller.jpg"],
     imageAlt:"White Wattson-themed DualShock 4 controller with gold accent and character artwork", specs:[
     "HyperStrike Mainboard",
     "TMR Stick",
@@ -837,7 +900,7 @@ const SALE_VARIANTS = [
     "2 Rear Buttons with Anti-Slip Dotted Button Caps"
   ]},
   { id:"wraith", sku:"hs1_wraith", price:360, shell:"BO5 Wraith Theme Shell", shellType:"BO5 Theme Shell", color:"Wraith", name:"PS4 Claw",
-    swatch:"linear-gradient(135deg,#f4f3f8 0 52%,#2a2433 52% 70%,#6b3aa0 70% 100%)", theme:"wraith", image:"./wraith_full_controller.jpg", gallery:["./wraith_full_controller.jpg"],
+    swatch:"linear-gradient(135deg,#f4f3f8 0 52%,#2a2433 52% 70%,#6b3aa0 70% 100%)", theme:"wraith", art:{shell:"#eeedf4", btn:"#6b3aa0", glyph:"#f1eaff", accent:"#8f5cff", trig:"#22202b"}, image:"./wraith_full_controller.jpg", gallery:["./wraith_full_controller.jpg"],
     imageAlt:"White Wraith-themed DualShock 4 controller with black and violet accents", specs:[
     "HyperStrike Mainboard",
     "TMR Stick",
@@ -924,8 +987,8 @@ const SPLATTER_COLORS = {black_dot:"#1b1b1f",red_dot:"#c3262b",white_dot:"#eeeef
 const isLight = hex => { const n=parseInt(hex.slice(1),16); return (0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))>170; };
 
 // Original stylized gamepad drawing (not a product photo).
-function padSVG(id){
-  return `<svg ${id?`id="${id}"`:""} viewBox="0 0 400 270" role="img" aria-label="Controller preview">
+function padSVG(id,cls="",style=""){
+  return `<svg ${id?`id="${id}"`:""} class="pad ${cls}" ${style?`style="${style}"`:""} viewBox="0 0 400 270" role="img" aria-label="Controller illustration">
   <defs>
     <radialGradient id="padShade${id||""}" cx="50%" cy="28%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient>
   </defs>
@@ -1001,7 +1064,7 @@ window.addEventListener("hashchange",()=>applyRoute());
 function renderHome(){
   const cards = SALE_VARIANTS.map(v=>`
     <a class="prod-card" href="#ps4?d=${v.id}">
-      <div class="prod-art"><span class="tag">PS4</span><img src="${v.image}" alt="${v.imageAlt}" loading="lazy"></div>
+      <div class="prod-art"><span class="tag" style="z-index:3">PS4</span>${productArt(v)}</div>
       <div class="prod-body">
         <h3 class="h-up">${v.name}</h3>
         <div class="meta">${v.shell}</div>
@@ -1024,6 +1087,13 @@ function renderHome(){
 /* ================================================================
    PS4 PRODUCT PAGE
    ================================================================ */
+function productArt(v){
+  const word = v.name.replace(/^PS4\s*/,"");
+  const rear = v.specs.some(x=>/^2 Rear/.test(x));
+  const full = v.specs.some(x=>x.startsWith("Full-Size Microswitches"));
+  const st = `--shell:${v.art.shell};--btnbg:${v.art.btn};--btn:${v.art.glyph};--hl:${v.art.accent};--stick:#15161c;--trig:${v.art.trig}`;
+  return `<div class="art" style="--a:${v.art.accent}"><span class="art-word">${word}</span>${padSVG("",rear?"has-rear":"",st)}<div class="art-chips"><span>${full?"Full-size switches":"Default-size switches"}</span><span>${rear?"2 rear buttons":"No rear buttons"}</span></div></div>`;
+}
 const pdpV = () => SALE_VARIANTS.find(v=>v.id===pdpVariant) || SALE_VARIANTS[0];
 const ICON = {
   chip:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>`,
@@ -1040,12 +1110,13 @@ function switchSummary(v){
 function renderPDP(){
   const v = pdpV();
   saleVariant = hasInventoryStock(v.sku) ? v.id : "";
-  const img = $("#pdp-img");
-  if(img.dataset.src!==v.image){
-    img.classList.add("swap");
-    setTimeout(()=>{ delete img.dataset.failed; img.dataset.src=v.image; img.src=v.image; img.alt=v.imageAlt; img.classList.remove("swap"); }, img.dataset.src?150:0);
+  const stage = $("#pdp-stage");
+  if(stage.dataset.v!==v.id){
+    stage.dataset.v = v.id;
+    const prev = stage.querySelector(".art");
+    if(prev) stage.replaceChild(document.createRange().createContextualFragment(productArt(v)), prev);
+    else stage.insertAdjacentHTML("beforeend", productArt(v));
   }
-  $("#pdp-stage").className = "pdp-stage "+v.theme;
   $("#pdp-stage-tag").textContent = v.name;
   $("#pdp-title").textContent = v.name;
   const gal = v.gallery||[v.image];
@@ -1278,7 +1349,6 @@ document.addEventListener("click",e=>{
   }
   if(d.design){ pdpVariant=d.design; history.replaceState(null,"","#ps4?d="+d.design); render(); return; }
   if(d.shellType){ const first=SALE_VARIANTS.find(x=>x.shellType===d.shellType); if(first){ pdpVariant=first.id; render(); } return; }
-  if(d.thumb){ $("#pdp-img").src=d.thumb; $$("#pdp-thumbs button").forEach(b=>b.setAttribute("aria-pressed",String(b===t))); return; }
   if(d.s!==undefined){ cur=+d.s; render(); return; }
   if(d.rm){ const [g,o]=d.rm.split("|"); const gr=GROUPS.find(x=>x.id===g);
     if(gr.multi) sel[g]=sel[g].filter(x=>x!==o); else delete sel[g]; render(); return; }
@@ -1533,7 +1603,8 @@ const FAQ_HTML = `
   <details><summary>Contact Us</summary><p><a href="mailto:vectorforgecontroller@gmail.com">vectorforgecontroller@gmail.com</a></p></details>`;
 $$(".faq-slot").forEach(el=>el.innerHTML=FAQ_HTML);
 $("#pad-holder").innerHTML = padSVG("pad-svg");
-$("#banner-pad").innerHTML = padSVG("");
+$("#banner-pad").innerHTML = padSVG("","neon");
+$("#hero-neon").innerHTML = padSVG("","neon has-rear");
 
 applyRoute();
 refreshInventory();
